@@ -1,0 +1,26 @@
+# Recorded public demo. No paid services or live Muse key.
+services:
+  - type: web
+    name: finguard
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeployTrigger: 'off'
+    domains:
+      - finguard.swayamshah.com
+    envVars:
+      - key: FINGUARD_DEMO_REVIEWER
+        value: "1"
+      - key: FINGUARD_STATE
+        value: /tmp/finguard
+      - key: FINGUARD_BEHIND_PROXY
+        value: "1"
+      - key: FINGUARD_WARM
+        value: ""
+      - key: MODEL_API_KEY
+        value: ""
+      - key: FINGUARD_OPERATOR_TOKEN
+        value: ""
