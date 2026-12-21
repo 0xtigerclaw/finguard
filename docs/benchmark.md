@@ -42,4 +42,4 @@ python3.12 -m venv .venv
 .venv/bin/python eval/gate.py
 ```
 
-[Full evaluation history](evaluation.md) · [Source documents](../data/sources.json) · [Interactive demo](https://finguard.swayamshah.com/#/check)
+[Full evaluation history](evaluation.md) · [Source documents](../data/sources.json) · [Interactive demo](https://finguard.arthalabs.org/#/check)

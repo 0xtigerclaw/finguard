@@ -1,6 +1,6 @@
 # Finguard · Investment memo verification
 
-[Swayam Shah](https://swayamshah.com/) built Finguard at [Artha Labs](https://arthalabs.org/#finguard) to check figures in investment memos against public filings. [Open the demo](https://finguard.swayamshah.com/#/check), change a number in the sample memo and inspect the source cell. Use sample data only.
+[Swayam Shah](https://swayamshah.com/) built Finguard at [Artha Labs](https://arthalabs.org/#finguard) to check figures in investment memos against public filings. [Open the demo](https://finguard.arthalabs.org/#/check), change a number in the sample memo and inspect the source cell. Use sample data only.
 
 Muse points to a row and column without seeing the amount in the memo. Code reads the PDF text and checks the figure. A person reviews the result. If the table cannot support a claim, the checker can decline to judge it.
 

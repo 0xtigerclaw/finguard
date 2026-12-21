@@ -31,12 +31,13 @@ import math
 import os
 import threading
 import time
+from urllib.parse import quote
 from collections import deque
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
 from .core.approvals import DEMO_REVIEWER, CannotDecide, NotOperator
@@ -58,6 +59,20 @@ except LoadError as e:
     raise SystemExit(f"Finguard cannot start: {e}") from None
 
 app = FastAPI(title="Finguard", docs_url=None, redoc_url=None)
+
+
+@app.middleware("http")
+async def move_demo(request: Request, call_next):
+    """Redirect only the old public host. The Render origin and private installs stay put."""
+    host = request.headers.get("host", "").partition(":")[0].lower().rstrip(".")
+    if host == "finguard.swayamshah.com":
+        path = request.scope.get("raw_path") or quote(request.scope["path"]).encode("ascii")
+        query = request.scope["query_string"]
+        target = "https://finguard.arthalabs.org" + path.decode("ascii")
+        if query:
+            target += "?" + query.decode("ascii")
+        return RedirectResponse(target, status_code=308)
+    return await call_next(request)
 
 
 @app.exception_handler(RequestValidationError)
