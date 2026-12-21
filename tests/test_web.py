@@ -50,6 +50,20 @@ def corrected_release_request(ctx):
 
 # The page and start data
 
+@pytest.mark.parametrize("method", ["GET", "HEAD", "POST"])
+def test_legacy_demo_moved(method):
+    route = "/page/a%2Fb/1.png?src=demo&x=1&x=2"
+    r = client.request(method, route, headers={"host": "finguard.swayamshah.com:443"}, follow_redirects=False)
+    assert r.status_code == 308
+    assert r.headers["location"] == "https://finguard.arthalabs.org" + route
+
+
+@pytest.mark.parametrize("host", ["finguard.arthalabs.org", "finguard-3bxw.onrender.com", "localhost:8790"])
+def test_other_hosts_still_serve_the_app(host):
+    r = client.get("/", headers={"host": host, "x-forwarded-host": "finguard.swayamshah.com"}, follow_redirects=False)
+    assert r.status_code == 200
+
+
 def test_the_page_loads():
     assert client.get("/").status_code == 200
 

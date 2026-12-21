@@ -1,6 +1,6 @@
 # Free demo hosting
 
-Status: prepared, not deployed.
+The public demo is [FinGuard at Artha Labs](https://finguard.arthalabs.org/#/check).
 
 `render.yaml` uses one Render Free Docker web service in Singapore. It serves the
 existing app and saved Muse replies. No live key, paid disk or database is set.
@@ -8,16 +8,15 @@ The demo reviewer can approve only the saved demo actions allowed by the core.
 
 ## Deploy
 
-1. Publish `render.yaml` to the Finguard GitHub repo.
-2. Sign in to https://dashboard.render.com and create a Blueprint from that repo
-   and the branch with this file. Keep the compute plan set to Free.
-3. Wait for the Docker build and health check to pass. Open the assigned
-   `onrender.com` URL and check the saved Anthropic, Nebius and ASML memos.
-4. In Render, open Settings > Custom Domains. Use its assigned hostname as the
-   target of a Cloudflare CNAME named `finguard`. Start with DNS only. Do not use
-   an assumed hostname or change the root domain or other records.
-5. Verify the domain in Render and wait for its TLS certificate. Open
-   https://finguard.swayamshah.com and repeat the saved memo and demo release flow.
+1. Keep the service on the free plan and deploy the tested commit on
+   `codex/free-render-hosting` through Render's Manual Deploy menu.
+2. Keep the old finguard.swayamshah.com custom domain and its CNAME on Render
+   so the server can send a permanent 308 to the same path on finguard.arthalabs.org.
+3. The Cloudflare Worker `artha-finguard` serves finguard.arthalabs.org via
+   the assigned Render origin at finguard-3bxw.onrender.com. Use that origin
+   for upstream requests to avoid redirect loops.
+4. Check that the old link leads to [the sample memo](https://finguard.arthalabs.org/#/check).
+   Replay a saved example and verify that its source page opens.
 
 ## Limits
 
@@ -36,6 +35,6 @@ Four saved memo checks passed locally across Anthropic (original and corrected),
 Nebius and ASML. Peak process memory was 179 MiB on macOS, with zero live calls.
 This is a fit check, not a Linux container or Render performance measurement.
 The unchanged app previously passed 1,313 tests, with zero failures, and its eval
-gate. A deployed Docker build, cold start, domain and TLS remain to be verified.
+gate. Recheck the deployed build, cold start, domain and TLS after each move.
 
 Sources: https://render.com/docs/free and https://render.com/docs/compute-plans
