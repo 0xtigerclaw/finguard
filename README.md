@@ -6,7 +6,7 @@
 
 Finguard checks every number in an investment memo against the filing. A fund then builds its own rules, valuation methods and workflows on top, as plugins. Every plugin states in code whether it reads or acts, who must approve it, and how its result is verified.
 
-**Try it:** https://finguard-157951168487.asia-south1.run.app
+Built by [Artha Labs](https://arthalabs.org/) for investment teams. [Try the demo](https://finguard.swayamshah.com/#/check) or [read the benchmark](docs/benchmark.md).
 
 **Built with:** We used Muse Wonder and Claude Opus 5.5 to build this. Muse Spark 1.3 runs inside it.
 
