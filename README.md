@@ -1,12 +1,20 @@
-# Finguard
+# Finguard · Investment memo verification
+
+[Swayam Shah](https://swayamshah.com/) built Finguard at [Artha Labs](https://arthalabs.org/#finguard) to check figures in investment memos against public filings. [Open the demo](https://finguard.swayamshah.com/#/check), change a number in the sample memo and inspect the source cell. Use sample data only.
+
+Muse points to a row and column without seeing the amount in the memo. Code reads the PDF text and checks the figure. A person reviews the result. If the table cannot support a claim, the checker can decline to judge it.
+
+## Try one check
+
+On page 1 of the [Alphabet release](data/heldout/GOOG-Q3-2026.pdf), the revenue row shows **127,577** in millions for the quarter ended September 30, 2026. In the [saved test](eval/results_roundfinal.json), changing that to **127,578** triggered a mismatch. Calling the original number a forecast triggered a refusal. Both block release, but they call for different work from the analyst.
+
+Across 644 changes to 25 figures in this one release, the checker flagged 246 as wrong and left 398 for review. It matched 19 of the 25 originals. On a separate NVIDIA test, it matched just one of 20 originals. [Reproduce the counts offline](docs/benchmark.md) or [download the verdicts by test class](docs/verdicts.csv).
 
 ![No source. No sign-off. Muse retrieves. Code verifies. Person approves. A real S-1 table with the net loss cell, (80,748), marked in red.](docs/img/thumbnail.png)
 
 **A finance harness inspired by DeepSeek Harness, running on Muse.**
 
-Finguard checks every number in an investment memo against the filing. A fund then builds its own rules, valuation methods and workflows on top, as plugins. Every plugin states in code whether it reads or acts, who must approve it, and how its result is verified.
-
-Built by [Artha Labs](https://arthalabs.org/) for investment teams. [Try the demo](https://finguard.swayamshah.com/#/check) or [read the benchmark](docs/benchmark.md).
+A fund can add its own rules, valuation methods and workflows as plugins. Every plugin states in code whether it reads or acts, who must approve it, and how its result is verified.
 
 **Built with:** We used Muse Wonder and Claude Opus 5.5 to build this. Muse Spark 1.3 runs inside it.
 

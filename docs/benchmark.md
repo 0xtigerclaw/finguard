@@ -17,6 +17,14 @@ The first set changes values, signs or columns. The second set adds harder cases
 | Additional changes | 428 | 0 | 124 | 304 |
 | **Both sets of changes** | **644** | **0** | **246** | **398** |
 
+[Download the verdicts by test class](verdicts.csv). Each row gives the number of examples and the three verdict counts. To count altered cases, sum only the first and additional sets. The original row counts the 25 unchanged figures.
+
+## Follow one number
+
+[Page 1](../data/heldout/GOOG-Q3-2026.pdf) lists revenue in millions. In the column for the quarter ended September 30, 2026, the Revenues row shows 127,577. The checker matched that value. Changing it to 127,578 raised it by $1 million. Code flagged it as wrong even though both figures round to $127.6 billion. Keeping the printed figure but calling it a forecast led to a refusal.
+
+The [saved results](../eval/results_roundfinal.json) store these three outcomes in the first item of `present`. Look for `true.exact`, `false.last_digit` and `new_false.memo_says_a_forecast`.
+
 ## Why a refusal matters
 
 Change just the last digit of each original figure. Finguard flagged 19 of those 25 changes as wrong and refused six. Now take the 19 matched values and describe each one as a forecast. Finguard refused all 19. The source table supports a reported figure, but it cannot establish the forecast.
